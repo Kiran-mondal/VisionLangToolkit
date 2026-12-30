@@ -193,6 +193,12 @@
                 <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">অ্যাসপেক্ট রেশিও</span><span id="resAspectRatio" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
             </div>
 
+            <!-- EXIF Section -->
+            <div id="exifSection" class="hidden flex-col gap-2 mt-6 pt-4 border-t border-[#dfe3e7]">
+                <span class="text-[14px] text-[#505f76] font-semibold">EXIF ডেটা</span>
+                <div id="resExif" class="flex flex-col gap-1"></div>
+            </div>
+
             <!-- Color Palette Section -->
             <div class="flex flex-col gap-2 mt-6 pt-4 border-t border-[#dfe3e7]">
                 <span class="text-[14px] text-[#505f76] font-semibold">ডমিন্যান্ট কালার (নাম ও হেক্স)</span>
@@ -364,6 +370,8 @@
     const resClassification = document.getElementById('resClassification');
     const resSize = document.getElementById('resSize');
     const resColors = document.getElementById('resColors');
+    const exifSection = document.getElementById('exifSection');
+    const resExif = document.getElementById('resExif');
     const resFormat = document.getElementById('resFormat');
     const resOrientation = document.getElementById('resOrientation');
     const resAspectRatio = document.getElementById('resAspectRatio');
@@ -421,6 +429,36 @@
 
     document.getElementById('profileBtn').addEventListener('click', () => loginModal.classList.remove('hidden'));
     exportDataBtn.addEventListener('click', () => loginModal.classList.remove('hidden'));
+
+    // --- EXIF READOUT ---
+    const EXIF_LABELS = {
+        camera: "ক্যামেরা",
+        lens: "লেন্স",
+        date_taken: "তারিখ ও সময়",
+        exposure: "এক্সপোজার",
+        aperture: "অ্যাপারচার",
+        iso: "ISO",
+        focal_length: "ফোকাল লেংথ",
+        software: "সফটওয়্যার",
+        gps: "GPS"
+    };
+
+    const EXIF_ORDER = ['camera', 'lens', 'date_taken', 'exposure', 'aperture', 'iso', 'focal_length', 'software', 'gps'];
+
+    function renderExif(exif) {
+        const keys = EXIF_ORDER.filter((k) => k in exif).concat(Object.keys(exif).filter((k) => !EXIF_ORDER.includes(k)));
+        if (!keys.length) {
+            resExif.innerHTML = '<span class="text-sm text-[#737686] italic">এই ইমেজে কোনো EXIF ডেটা নেই।</span>';
+        } else {
+            resExif.innerHTML = keys.map((k) => `
+                <div class="flex justify-between gap-3 bg-white px-3 py-1.5 rounded-lg border border-[#e4e9ed]">
+                    <span class="text-[13px] text-[#505f76]">${escapeHTML(EXIF_LABELS[k] || k)}</span>
+                    <span class="font-['JetBrains_Mono'] text-[13px] text-[#171c1f] text-right">${escapeHTML(String(exif[k]))}</span>
+                </div>`).join('');
+        }
+        exifSection.classList.remove('hidden');
+        exifSection.style.display = 'flex';
+    }
 
     // --- PALETTE EXPORT (client-side: CSS variables, Tailwind config, PNG sheet) ---
     function flashButton(btn, label) {
@@ -588,6 +626,8 @@
       btnIcon.textContent = "progress_activity";
       btnIcon.classList.add('animate-spin');
       exportSection.classList.add('hidden'); 
+      exifSection.classList.add('hidden');
+      exifSection.style.display = '';
       paletteExport.classList.add('hidden');
       lastColors = [];
       
@@ -625,6 +665,7 @@
         resAspectRatio.textContent = data.aspect_ratio || "Unknown";
         resColorDepth.textContent = data.color_depth || "Unknown";
         resAlpha.textContent = data.has_alpha || "Unknown";
+        renderExif(data.exif || {});
 
         resColors.innerHTML = '<span class="text-sm text-gray-500 italic">Identifying color names...</span>'; 
         

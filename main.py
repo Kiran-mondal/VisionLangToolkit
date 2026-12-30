@@ -2,7 +2,7 @@ import os
 import re
 import math
 from datetime import datetime
-from PIL import Image
+from PIL import Image, ExifTags
 from flask import Flask, request, jsonify, redirect, session
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
@@ -85,6 +85,114 @@ def login_email():
     
     print(f"User Logged In: {email}")
     return jsonify({"status": "success", "message": f"Welcome back, {email}!"}), 200
+
+# ==========================================
+# EXIF HELPERS
+# ==========================================
+def _exif_text(value):
+    if isinstance(value, bytes):
+        value = value.decode("utf-8", "ignore")
+    return str(value).replace("\x00", "").strip()
+
+
+def _exif_number(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
+def _exif_coord(dms, ref):
+    """Convert ((d,),(m,),(s,)) plus 'N'/'S'/'E'/'W' into decimal degrees."""
+    try:
+        d = _exif_number(dms[0])
+        m = _exif_number(dms[1])
+        s = _exif_number(dms[2])
+        if d is None or m is None or s is None:
+            return None
+        dec = d + m / 60 + s / 3600
+        if str(ref).upper() in ("S", "W"):
+            dec = -dec
+        return round(dec, 6)
+    except (TypeError, IndexError, KeyError):
+        return None
+
+
+def extract_exif(img):
+    """Read camera EXIF from a Pillow image. Returns {} when there is none."""
+    info = {}
+    try:
+        raw = img.getexif()
+    except Exception:
+        return info
+    if not raw:
+        return info
+
+    make = raw.get(271)
+    model = raw.get(272)
+    camera = " ".join(t for t in (_exif_text(make) if make else "", _exif_text(model) if model else "") if t)
+    if camera:
+        info["camera"] = camera
+
+    # Exposure settings live in the Exif sub-IFD (0x8769) on most cameras
+    try:
+        sub = raw.get_ifd(0x8769) or {}
+    except Exception:
+        sub = {}
+
+    def tag(t):
+        value = sub.get(t, raw.get(t))
+        return value
+
+    lens = tag(42036)
+    if lens:
+        info["lens"] = _exif_text(lens)
+
+    date_taken = tag(36867) or raw.get(306)
+    if date_taken:
+        info["date_taken"] = _exif_text(date_taken)
+
+    exposure = tag(33434)
+    if exposure is not None:
+        seconds = _exif_number(exposure)
+        if seconds:
+            info["exposure"] = f"{seconds:g} s" if seconds >= 0.5 else f"1/{round(1 / seconds)} s"
+
+    aperture = tag(33437)
+    if aperture is not None:
+        fnum = _exif_number(aperture)
+        if fnum:
+            info["aperture"] = f"f/{fnum:g}"
+
+    iso = tag(34855)
+    if iso is not None:
+        if isinstance(iso, (tuple, list)):
+            iso = iso[0] if iso else None
+        if iso is not None:
+            info["iso"] = _exif_text(iso)
+
+    focal = tag(37386)
+    if focal is not None:
+        mm = _exif_number(focal)
+        if mm:
+            info["focal_length"] = f"{mm:g} mm"
+
+    software = raw.get(305)
+    if software:
+        info["software"] = _exif_text(software)
+
+    try:
+        gps = raw.get_ifd(0x8825) or {}
+    except Exception:
+        gps = {}
+    if gps:
+        lat = _exif_coord(gps.get(2), gps.get(1))
+        lon = _exif_coord(gps.get(4), gps.get(3))
+        if lat is not None and lon is not None:
+            info["gps"] = f"{lat}, {lon}"
+
+    return info
+
 
 # ==========================================
 # IMAGE ANALYSIS ROUTE
@@ -184,6 +292,7 @@ def analyze_api():
             "file_size": display_size,
             "colors": hex_colors,
             "resolution_category": resolution_cat,
+            "exif": extract_exif(img),
             "timestamp": datetime.now().isoformat()
         }
             
