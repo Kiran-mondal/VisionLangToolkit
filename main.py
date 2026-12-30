@@ -1,6 +1,8 @@
 import os
 import re
 import math
+import base64
+import requests
 from datetime import datetime
 from PIL import Image, ExifTags
 from flask import Flask, request, jsonify, redirect, session
@@ -301,6 +303,77 @@ def analyze_api():
     except Exception as e:
         print(f"CRITICAL ERROR: {str(e)}")
         return jsonify({"error": "An internal processing error occurred"}), 500
+
+# ==========================================
+# ALT TEXT ROUTE (open vision model via Hugging Face Inference Providers)
+# ==========================================
+HF_TOKEN = os.environ.get("HF_TOKEN")
+HF_VISION_MODEL = os.environ.get("HF_VISION_MODEL", "Qwen/Qwen3-VL-8B-Instruct")
+HF_ROUTER_URL = "https://router.huggingface.co/v1/chat/completions"
+ALT_TEXT_PROMPT = (
+    "Write alt text for this image in one or two plain sentences, for a screen reader. "
+    "Describe what is shown, not the file or the photo itself. "
+    "Do not start with 'Image of' or 'Photo of'. Reply with the alt text only."
+)
+
+
+@app.route('/alt-text', methods=['POST'])
+def alt_text_api():
+    if not HF_TOKEN:
+        return jsonify({"error": "Alt text is not configured. Set HF_TOKEN in your environment."}), 503
+
+    if 'image' not in request.files:
+        return jsonify({"error": "No image provided"}), 400
+
+    file = request.files['image']
+    if not file.content_type or not file.content_type.startswith('image/'):
+        return jsonify({"error": "Invalid file type. Only images are allowed."}), 400
+
+    raw = file.read()
+    data_url = f"data:{file.content_type};base64," + base64.b64encode(raw).decode("ascii")
+
+    payload = {
+        "model": HF_VISION_MODEL,
+        "messages": [{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": ALT_TEXT_PROMPT},
+                {"type": "image_url", "image_url": {"url": data_url}},
+            ],
+        }],
+        "max_tokens": 120,
+        "temperature": 0.2,
+    }
+
+    try:
+        resp = requests.post(
+            HF_ROUTER_URL,
+            headers={"Authorization": f"Bearer {HF_TOKEN}"},
+            json=payload,
+            timeout=60,
+        )
+    except requests.RequestException:
+        return jsonify({"error": "Could not reach the alt-text model service."}), 502
+
+    if resp.status_code != 200:
+        try:
+            detail = resp.json().get("error") or resp.text[:200]
+        except ValueError:
+            detail = resp.text[:200]
+        print(f"ALT TEXT ERROR {resp.status_code}: {detail}")
+        return jsonify({"error": f"Alt-text model error ({resp.status_code}): {detail}"}), 502
+
+    try:
+        text = resp.json()["choices"][0]["message"]["content"]
+    except (ValueError, KeyError, IndexError, TypeError):
+        return jsonify({"error": "The alt-text model returned an unexpected response."}), 502
+
+    text = " ".join(str(text).split())
+    if not text:
+        return jsonify({"error": "The alt-text model returned an empty answer."}), 502
+
+    return jsonify({"alt": text})
+
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 8080))

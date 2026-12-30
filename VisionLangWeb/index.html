@@ -199,6 +199,21 @@
                 <div id="resExif" class="flex flex-col gap-1"></div>
             </div>
 
+            <!-- Alt Text Section -->
+            <div id="altSection" class="hidden flex-col gap-2 mt-6 pt-4 border-t border-[#dfe3e7]">
+                <span class="text-[14px] text-[#505f76] font-semibold">Alt টেক্সট</span>
+                <button id="altBtn" type="button" class="self-start bg-white border border-[#c3c6d7] text-[#004ac6] text-[13px] font-semibold py-1.5 px-3 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[16px]">description</span> Alt টেক্সট তৈরি করুন
+                </button>
+                <div id="altResult" class="hidden flex-col gap-2">
+                    <p id="altText" class="text-[14px] text-[#171c1f] bg-white border border-[#e4e9ed] rounded-lg px-3 py-2"></p>
+                    <button id="copyAltBtn" type="button" class="self-start bg-white border border-[#c3c6d7] text-[#004ac6] text-[13px] font-semibold py-1.5 px-3 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[16px]">content_copy</span> কপি করুন
+                    </button>
+                </div>
+                <span id="altError" class="hidden text-[13px] text-red-600"></span>
+            </div>
+
             <!-- Color Palette Section -->
             <div class="flex flex-col gap-2 mt-6 pt-4 border-t border-[#dfe3e7]">
                 <span class="text-[14px] text-[#505f76] font-semibold">ডমিন্যান্ট কালার (নাম ও হেক্স)</span>
@@ -372,6 +387,12 @@
     const resColors = document.getElementById('resColors');
     const exifSection = document.getElementById('exifSection');
     const resExif = document.getElementById('resExif');
+    const altSection = document.getElementById('altSection');
+    const altBtn = document.getElementById('altBtn');
+    const altResult = document.getElementById('altResult');
+    const altText = document.getElementById('altText');
+    const copyAltBtn = document.getElementById('copyAltBtn');
+    const altError = document.getElementById('altError');
     const resFormat = document.getElementById('resFormat');
     const resOrientation = document.getElementById('resOrientation');
     const resAspectRatio = document.getElementById('resAspectRatio');
@@ -459,6 +480,41 @@
         exifSection.classList.remove('hidden');
         exifSection.style.display = 'flex';
     }
+
+    // --- ALT TEXT (open vision model on Hugging Face) ---
+    altBtn.addEventListener('click', async () => {
+        if (!selectedFile) { alert("অনুগ্রহ করে প্রথমে একটি ইমেজ নির্বাচন করুন।"); return; }
+        altBtn.disabled = true;
+        altError.classList.add('hidden');
+        altResult.classList.add('hidden');
+        const label = altBtn.innerHTML;
+        altBtn.textContent = "Alt টেক্সট তৈরি হচ্ছে...";
+        try {
+            const formData = new FormData();
+            formData.append("image", selectedFile);
+            const response = await fetch(`${API_BASE}/alt-text`, { method: 'POST', body: formData });
+            const data = await response.json().catch(() => ({}));
+            if (response.ok && data.alt) {
+                altText.textContent = data.alt;
+                altResult.classList.remove('hidden');
+                altResult.style.display = 'flex';
+            } else {
+                altError.textContent = data.error || "Alt টেক্সট তৈরি করা যায়নি।";
+                altError.classList.remove('hidden');
+            }
+        } catch (err) {
+            altError.textContent = "সার্ভার কানেকশন ব্যর্থ হয়েছে।";
+            altError.classList.remove('hidden');
+        } finally {
+            altBtn.disabled = false;
+            altBtn.innerHTML = label;
+        }
+    });
+
+    copyAltBtn.addEventListener('click', () => {
+        if (!altText.textContent) return;
+        copyPaletteText(altText.textContent, copyAltBtn);
+    });
 
     // --- PALETTE EXPORT (client-side: CSS variables, Tailwind config, PNG sheet) ---
     function flashButton(btn, label) {
@@ -628,6 +684,12 @@
       exportSection.classList.add('hidden'); 
       exifSection.classList.add('hidden');
       exifSection.style.display = '';
+      altSection.classList.add('hidden');
+      altSection.style.display = '';
+      altResult.classList.add('hidden');
+      altResult.style.display = '';
+      altError.classList.add('hidden');
+      altText.textContent = '';
       paletteExport.classList.add('hidden');
       lastColors = [];
       
@@ -725,6 +787,8 @@
 
         exportSection.classList.remove('hidden');
         paletteExport.classList.remove('hidden');
+        altSection.classList.remove('hidden');
+        altSection.style.display = 'flex';
 
       } else { alert("সার্ভার এরর: " + (data.error || "অজানা এরর")); }
     } catch (err) { alert("সার্ভার কানেকশন ব্যর্থ হয়েছে।");
