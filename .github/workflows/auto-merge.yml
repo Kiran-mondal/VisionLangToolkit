@@ -1,0 +1,99 @@
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check the PR
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compile check
+        run: python -m py_compile main.py
+
+      - name: Smoke test the API
+        run: |
+          python3 - <<'PY'
+          import io
+          from PIL import Image
+          from main import app
+
+          client = app.test_client()
+
+          r = client.get('/')
+          assert r.status_code == 200 and r.get_json().get('status') == 'Online', r.data
+
+          buf = io.BytesIO()
+          Image.new('RGB', (64, 32), (10, 20, 30)).save(buf, 'PNG')
+          buf.seek(0)
+          r = client.post('/analyze', data={'image': (buf, 'test.png')},
+                          content_type='multipart/form-data')
+          body = r.get_json()
+          assert r.status_code == 200 and body.get('width') == 64 and body.get('height') == 32, body
+
+          r = client.post('/analyze', data={'image': (io.BytesIO(b'not an image'), 'x.txt')},
+                          content_type='multipart/form-data')
+          assert r.status_code == 400, r.data
+
+          print('smoke test passed')
+          PY
+
+  auto-merge:
+    name: Arm auto-merge
+    needs: check
+    # Same-repo PR only (a fork gets a read-only token), opened by the owner or
+    # carrying the automerge label, and not a draft.
+    if: >
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.pull_request.user.login == github.repository_owner ||
+       contains(github.event.pull_request.labels.*.name, 'automerge'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse PRs that edit workflows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename' \
+              | grep -q '^\.github/workflows/'; then
+            echo "This PR touches .github/workflows/ - merge it by hand."
+            exit 1
+          fi
+
+      - name: Refuse PRs with conflicts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          state=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json mergeable --jq .mergeable)
+          echo "mergeable: $state"
+          if [ "$state" != "MERGEABLE" ]; then
+            echo "PR is not mergeable right now (conflicts or unknown state); not arming auto-merge."
+            exit 1
+          fi
+
+      - name: Enable auto-merge (squash)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash
