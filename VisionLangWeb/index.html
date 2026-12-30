@@ -328,8 +328,10 @@
 
 	<!-- JAVASCRIPT SECTION -->
 <script>
-    // ✅ Updated to Render backend
-    const BACKEND_URL = "https://visionlangtoolkit.onrender.com/analyze";
+    // Local runs (file:// or localhost) talk to the local backend; the deployed page talks to Render.
+    const IS_LOCAL = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const API_BASE = IS_LOCAL ? 'http://127.0.0.1:8080' : 'https://visionlangtoolkit.onrender.com';
+    const BACKEND_URL = `${API_BASE}/analyze`;
         
     function escapeHTML(str) {
         return String(str).replace(/[&<>'"]/g,
@@ -405,9 +407,8 @@
     exportDataBtn.addEventListener('click', () => loginModal.classList.remove('hidden'));
     document.getElementById('closeLogin').addEventListener('click', () => loginModal.classList.add('hidden'));
     
-    // ✅ Updated GitHub OAuth URL for Render
     document.getElementById('githubLoginBtn').addEventListener('click', () => {
-        window.location.href = "https://visionlangtoolkit.onrender.com/login/github";
+        window.location.href = `${API_BASE}/login/github`;
     });
 
     // --- AUTHENTICATION UI LOGIC ---

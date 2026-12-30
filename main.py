@@ -1,4 +1,5 @@
 import os
+import re
 import math
 from datetime import datetime
 from PIL import Image
@@ -17,8 +18,19 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 app.secret_key = os.environ.get("SECRET_KEY", "vision_toolkit_secret_key")
 
 # SECURITY: Restrict CORS
-allowed_origins = os.environ.get("ALLOWED_ORIGINS", "http://localhost,http://127.0.0.1,https://visionlangtoolkit.quarry.dpdns.org").split(",")
+allowed_origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost,http://127.0.0.1,https://visionlangtoolkit.quarry.dpdns.org").split(",") if o.strip()]
+
+# Local runs: allow any localhost/127.0.0.1 port and the "null" origin a page gets when opened from file://.
+# On Render (RENDER is set by the platform) this stays off unless ALLOW_LOCAL_ORIGINS=1 is set.
+allow_local = os.environ.get("ALLOW_LOCAL_ORIGINS", "0" if os.environ.get("RENDER") else "1") == "1"
+if allow_local:
+    allowed_origins += [re.compile(r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"), "null"]
+
 CORS(app, resources={r"/*": {"origins": allowed_origins}}, supports_credentials=True)
+
+# Where GitHub sends the user back, and where the callback then redirects them.
+GITHUB_REDIRECT_URI = os.environ.get("GITHUB_REDIRECT_URI", "https://visionlangtoolkit.onrender.com/auth/github/callback")
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "https://visionlangtoolkit.quarry.dpdns.org")
 
 @app.route('/', methods=['GET'])
 def home():
@@ -42,17 +54,16 @@ github = oauth.register(
 
 @app.route('/login/github')
 def login_github():
-    # ✅ FIXED: Redirect URL now points to Render
-    redirect_uri = "https://visionlangtoolkit.onrender.com/auth/github/callback"
-    return github.authorize_redirect(redirect_uri)
+    if not os.environ.get("GITHUB_CLIENT_ID") or not os.environ.get("GITHUB_CLIENT_SECRET"):
+        return jsonify({"error": "GitHub login is not configured. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in your environment."}), 503
+    return github.authorize_redirect(GITHUB_REDIRECT_URI)
 
 @app.route('/auth/github/callback')
 def auth_github_callback():
     token = github.authorize_access_token()
     resp = github.get('user', token=token)
     user_info = resp.json()
-    frontend_url = "https://visionlangtoolkit.quarry.dpdns.org"
-    return redirect(f"{frontend_url}?login=success&username={user_info.get('login')}")
+    return redirect(f"{FRONTEND_URL}?login=success&username={user_info.get('login')}")
 
 # ==========================================
 # EMAIL AUTHENTICATION ROUTES
