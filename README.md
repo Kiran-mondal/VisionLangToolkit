@@ -3,7 +3,7 @@
   
 #  VisionLangToolkit
 
-  **Advanced Image Analysis & Color Extraction Tool**
+  **অ্যাডভান্সড ইমেজ অ্যানালাইসিস অ্যান্ড কালার এক্সট্রাকশন টুল**
 
   [![Frontend deployment](https://img.shields.io/badge/Frontend-Vercel-black?logo=vercel)](#)
   [![Backend deployment](https://img.shields.io/badge/Backend-Render-black?logo=render)](#)
@@ -11,42 +11,42 @@
 </div>
 
 
-## 📌 About The Project
+## 📌 প্রজেক্ট সম্পর্কে
 
-🎯 VisionLangToolkit is a professional web-based SaaS application designed to process and analyze images seamlessly. It extracts technical metadata such as resolution, format, aspect ratio, and orientation.
+🎯 VisionLangToolkit হলো একটি পেশাদার ওয়েব-ভিত্তিক SaaS অ্যাপ্লিকেশন যা ইমেজগুলোকে নির্বিঘ্নে প্রসেস এবং অ্যানালিসিস করার জন্য ডিজাইন করা হয়েছে। এটি রেজোলিউশন, ফরম্যাট, অ্যাসপেক্ট রেশিও এবং ওরিয়েন্টেশনের মতো টেকনিক্যাল মেটাডেটা এক্সট্রাক্ট করে।
 
-The platform includes a responsive user interface, secure authentication (GitHub OAuth & Email), and an interactive live mobile preview section.
+প্ল্যাটফর্মটিতে একটি রেসপন্সিভ ইউজার ইন্টারফেস, সুরক্ষিত অথেনটিকেশন (GitHub OAuth & Email) এবং একটি ইন্টারেক্টিভ লাইভ মোবাইল প্রিভিউ সেকশন রয়েছে।
 
-## ✨ Features
+## ✨ ফিচারসমূহ
 
-- 📊 **Image Metadata Extraction:** Instantly retrieves File Size, Resolution, Format (PNG/JPG/WEBP), Orientation (Landscape/Portrait), and Aspect Ratio.
-- 🎨 **Smart Color Palette:** Identifies the top 5 dominant colors from the uploaded image and fetches their exact names using `TheColorAPI`.
-- 📋 **Click-to-Copy Hex Codes:** Interactive color swatches that allow users to copy hex codes to their clipboard instantly.
-- 🔐 **Authentication System:** Integrated GitHub OAuth and Email-based dummy registration flows.
-- 📱 **Live iPhone Preview:** Embedded interactive iPhone mockup frame to test game/project URLs directly within the dashboard.
-- 💾 **Export Data:** Option to export the analyzed image metadata as a JSON file.
+- 📊 **ইমেজ মেটাডেটা এক্সট্রাকশন:** তাৎক্ষণিকভাবে ফাইল সাইজ, রেজোলিউশন, ফরম্যাট (PNG/JPG/WEBP), ওরিয়েন্টেশন (Landscape/Portrait) এবং অ্যাসপেক্ট রেশিও রিট্রিভ করে।
+- 🎨 **স্মার্ট কালার প্যালেট:** আপলোড করা ইমেজ থেকে শীর্ষ 5টি প্রধান রঙ শনাক্ত করে এবং `TheColorAPI` ব্যবহার করে সেগুলোর সঠিক নাম নিয়ে আসে।
+- 📋 **ক্লিক-টু-কপি হেক্স কোড:** ইন্টারেক্টিভ কালার সোয়াচ যা ব্যবহারকারীদের তাৎক্ষণিকভাবে হেক্স কোডগুলো ক্লিপবোর্ডে কপি করার সুযোগ দেয়।
+- 🔐 **অথেনটিকেশন সিস্টেম:** ইন্টিগ্রেটেড GitHub OAuth এবং Email-ভিত্তিক ডামি রেজিস্ট্রেশন ফ্লো।
+- 📱 **লাইভ আইফোন প্রিভিউ:** ড্যাশবোর্ডের ভেতরে সরাসরি গেম/প্রজেক্ট URL টেস্ট করার জন্য এমবেডেড ইন্টারেক্টিভ আইফোন মকআপ ফ্রেম।
+- 💾 **এক্সপোর্ট ডেটা:** অ্যানালিসিস করা ইমেজ মেটাডেটা একটি JSON ফাইল হিসেবে এক্সপোর্ট করার অপশন।
 
-## 🛠️ Tech Stack
+## 🛠️ টেক স্ট্যাক
 
-**🖥️ Frontend:**
+**🖥️ ফ্রন্টএন্ড:**
 - 🌐 HTML5, Vanilla JavaScript
 - 🎨 Tailwind CSS (via CDN)
-- ☁️ Hosted on **Vercel**
+- ☁️ **Vercel**-এ হোস্ট করা
 
-**⚙️ Backend:**
+**⚙️ ব্যাকএন্ড:**
 - 🐍 Python, Flask
-- 🖼️ Pillow (PIL) for image processing
-- 🔑 Authlib (for GitHub OAuth integration)
-- ☁️ Hosted on **Railway**
+- 🖼️ ইমেজ প্রসেসিংয়ের জন্য Pillow (PIL)
+- 🔑 Authlib (GitHub OAuth ইন্টিগ্রেশনের জন্য)
+- ☁️ **Railway**-এ হোস্ট করা
 
-## 🚀 Quick Start
+## 🚀 কুইক স্টার্ট
 
-### 🌐 Live Demo
-👉 **[Try VisionLangToolkit Now](https://visionlangtoolkit.quarry.dpdns.org/)**
+### 🌐 লাইভ ডেমো
+👉 **[এখনই VisionLangToolkit ট্রাই করুন](https://visionlangtoolkit.quarry.dpdns.org/)**
 
-## 💻 Local Installation
+## 💻 লোকাল ইনস্টলেশন
 
-### 📥 Clone & Setup:
+### 📥 ক্লোন এবং সেটআপ:
 ```bash
 git clone https://github.com/Kiran-mondal/VisionLangToolkit.git
 cd VisionLangToolkit
@@ -54,38 +54,38 @@ pip install -r requirements.txt
 python main.py
 ```
 
-### ⚙️ Configuration:
-Create a `.env` file and add your GitHub Client ID & Secret:
+### ⚙️ কনফিগারেশন:
+একটি `.env` ফাইল তৈরি করুন এবং আপনার GitHub Client ID ও Secret যোগ করুন:
 ```env
 GITHUB_CLIENT_ID=your_client_id
 GITHUB_CLIENT_SECRET=your_client_secret
 ```
 
-### 🖥️ Frontend Setup:
-Simply open `index.html` in your favorite web browser or use a live server extension in VS Code.
+### 🖥️ ফ্রন্টএন্ড সেটআপ:
+আপনার পছন্দের ওয়েব ব্রাউজারে কেবল `index.html` খুলুন অথবা VS Code-এ একটি লাইভ সার্ভার এক্সটেনশন ব্যবহার করুন।
 
-## 📖 API Documentation
+## 📖 API ডকুমেন্টেশন
 
-VisionLangToolkit offers a RESTful API endpoint for image analysis. See documentation for detailed endpoint specifications.
+VisionLangToolkit ইমেজ অ্যানালিসিসের জন্য একটি RESTful API এন্ডপয়েন্ট অফার করে। বিস্তারিত এন্ডপয়েন্ট স্পেসিফিকেশনের জন্য ডকুমেন্টেশন দেখুন।
 
-### 📊 Core Endpoints:
-- 🔍 `/analyze` - Image metadata extraction
-- 🎨 `/colors` - Dominant color detection
-- 📥 `/upload` - Secure image upload
+### 📊 কোর এন্ডপয়েন্টসমূহ:
+- 🔍 `/analyze` - ইমেজ মেটাডেটা এক্সট্রাকশন
+- 🎨 `/colors` - প্রধান রঙ শনাক্তকরণ
+- 📥 `/upload` - সুরক্ষিত ইমেজ আপলোড
 
-## 📦 Language Composition
+## 📦 ল্যাঙ্গুয়েজ কম্পোজিশন
 
 - 🌐 HTML: 78.1%
 - 🐍 Python: 15%
 - 💻 C#: 5.1%
 - 🔧 Shell: 1.4%
 
-## 📝 License
+## 📝 লাইসেন্স
 
-© 2026 VisionLangToolkit. All rights reserved.
+© 2026 VisionLangToolkit. সর্বস্বত্ব সংরক্ষিত।
 
 ---
 
 <div align="center">
-  <p>Made with ❤️ by Kiran Mondal</p>
+  <p>Kiran Mondal-এর তৈরি ❤️ দিয়ে।</p>
 </div>
