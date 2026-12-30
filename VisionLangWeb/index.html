@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html class="h-full" lang="bn">
+<html class="h-full" lang="en">
 <head>
 <meta charset="utf-8"/>
 <!-- Primary Meta Tags -->
 <title>VisionLangToolkit - Advanced Image Analysis & Color Extraction</title>
 <meta name="title" content="VisionLangToolkit - Advanced Image Analysis & Color Extraction">
-<meta name="description" content="ইমেজ মেটাডেটা তাৎক্ষণিকভাবে অ্যানালাইজ করতে, ফাইলের রেজোলিউশন এক্সট্রাক্ট করতে, কালার ডেপথ শনাক্ত করতে এবং নির্ভুল ডমিন্যান্ট কালার প্যালেট তৈরি করতে একটি শক্তিশালী অনলাইন টুল।">
+<meta name="description" content="A powerful online tool to instantly analyze image metadata, extract file resolution, detect color depth, and generate accurate dominant color palettes.">
 <meta name="keywords" content="image analysis, color extraction, image metadata, color palette generator, hex codes, image format, aspect ratio, developer tools, VisionLangToolkit, image analysis tool, image extract, photoshop, new website, photo details, photo analysis tool">
 <meta name="author" content="Kiran 'Babai' Mondal">
 <meta name="robots" content="index, follow">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://visionlangtoolkit.quarry.dpdns.org/">
 <meta property="og:title" content="VisionLangToolkit - Advanced Image Analysis & Color Extraction">
-<meta property="og:description" content="ইমেজ মেটাডেটা তাৎক্ষণিকভাবে অ্যানালাইজ করতে, ফাইলের রেজোলিউশন এক্সট্রাক্ট করতে, কালার ডেপথ শনাক্ত করতে এবং নির্ভুল ডমিন্যান্ট কালার প্যালেট তৈরি করতে একটি শক্তিশালী অনলাইন টুল।">
+<meta property="og:description" content="A powerful online tool to instantly analyze image metadata, extract file resolution, detect color depth, and generate accurate dominant color palettes.">
 <!-- Note: Social platforms prefer PNG/JPG. If you have a PNG version of the logo, replace this link with the PNG path -->
 <meta property="og:image" content="https://visionlangtoolkit.quarry.dpdns.org/Visionlangtoolkit_logo.svg">
 
@@ -29,7 +29,7 @@
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:url" content="https://visionlangtoolkit.quarry.dpdns.org/">
 <meta property="twitter:title" content="VisionLangToolkit - Advanced Image Analysis & Color Extraction">
-<meta property="twitter:description" content="ইমেজ মেটাডেটা তাৎক্ষণিকভাবে অ্যানালাইজ করতে, ফাইলের রেজোলিউশন এক্সট্রাক্ট করতে, কালার ডেপথ শনাক্ত করতে এবং নির্ভুল ডমিন্যান্ট কালার প্যালেট তৈরি করতে একটি শক্তিশালী অনলাইন টুল।">
+<meta property="twitter:description" content="A powerful online tool to instantly analyze image metadata, extract file resolution, detect color depth, and generate accurate dominant color palettes.">
 <meta property="twitter:image" content="https://visionlangtoolkit.quarry.dpdns.org/Visionlangtoolkit_logo.svg">
 	
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -131,20 +131,20 @@
         
         <!-- Desktop Tabs -->
         <nav class="hidden md:flex space-x-8">
-            <a class="text-[#004ac6] border-b-2 border-[#004ac6] pb-1 text-[16px] cursor-pointer" href="#">ড্যাশবোর্ড</a>
-            <a id="historyTab" class="text-[#54647a] hover:text-[#004ac6] transition-colors text-[16px] cursor-pointer">ইতিহাস</a>
+            <a class="text-[#004ac6] border-b-2 border-[#004ac6] pb-1 text-[16px] cursor-pointer" href="#">Dashboard</a>
+            <a id="historyTab" class="text-[#54647a] hover:text-[#004ac6] transition-colors text-[16px] cursor-pointer">History</a>
             <a id="apiDocsTab" class="text-[#54647a] hover:text-[#004ac6] transition-colors text-[16px] cursor-pointer">API Docs</a>
         </nav>
         
         <!-- Settings, Help & Profile -->
         <div class="flex items-center space-x-2 sm:space-x-4 shrink-0">
-            <button id="settingsBtn" aria-label="সেটিংস" class="ring-btn text-[#54647a] hover:text-[#004ac6] transition-colors p-1">
+            <button id="settingsBtn" aria-label="Settings" class="ring-btn text-[#54647a] hover:text-[#004ac6] transition-colors p-1">
                 <span aria-hidden="true" class="material-symbols-outlined text-[22px] sm:text-[24px]">settings</span>
             </button>
-            <button id="helpBtn" aria-label="সাহায্য" class="text-[#54647a] hover:text-[#004ac6] transition-colors p-1">
+            <button id="helpBtn" aria-label="Help" class="text-[#54647a] hover:text-[#004ac6] transition-colors p-1">
                 <span aria-hidden="true" class="material-symbols-outlined text-[22px] sm:text-[24px]">help</span>
             </button>
-            <button id="profileBtn" aria-label="ইউজার প্রোফাইল" class="ml-1 rounded-full cursor-pointer hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004ac6]">
+            <button id="profileBtn" aria-label="User profile" class="ml-1 rounded-full cursor-pointer hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004ac6]">
                 <img alt="" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-[#c3c6d7]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqbfNJ_2XX6fH-FhGzCz0-JWmYugiDOsrYZYbjfwr1suXbeBlFEpD-9DaIFJI-AMKBePiz0cqNPG1lZjvjH-OOPufChjhfgKi6ZyodNZgWDVVSi4Fs9bSEyOYsBht1wQ0xzhA0IGFBwyxsRTjIHFV4mcW2K4gRTpWl1wK2v_zIeyhK0P5NkxdXiDjGoFDRofmiKbMv13mLc565HqcKCNO2Qvl_GVSvrSBpQiF3xRXP56JpPvJIws2uSQ"/>
             </button>
         </div>
@@ -155,8 +155,8 @@
     <div class="bg-white rounded-2xl shadow-[0_4px_12px_rgba(15,23,42,0.05)] w-full max-w-2xl p-6 sm:p-10 flex flex-col gap-8 border border-[#e4e9ed] relative overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#004ac6] to-[#2563eb]"></div>
         <div class="text-center">
-            <h1 class="text-[32px] font-bold text-[#171c1f] mb-2">ইমেজ অ্যানালাইসিস</h1>
-            <p class="text-[16px] text-[#505f76]">VisionLangToolkit দিয়ে প্রসেস করার জন্য একটি ইমেজ আপলোড করুন।</p>
+            <h1 class="text-[32px] font-bold text-[#171c1f] mb-2">Image Analysis</h1>
+            <p class="text-[16px] text-[#505f76]">Upload an image to process with VisionLangToolkit.</p>
         </div>
 
         <input type="file" id="fileInput" class="hidden" accept="image/*" />
@@ -164,51 +164,51 @@
             <div class="w-16 h-16 rounded-full bg-[#eaeef2] flex items-center justify-center mb-4 group-hover:bg-[#dbe1ff] transition-colors">
                 <span class="material-symbols-outlined text-4xl text-[#4d556b] group-hover:text-[#004ac6]">cloud_upload</span>
             </div>
-            <h3 id="uploadTitle" class="text-[20px] font-bold text-[#171c1f] mb-2">আপনার ইমেজটি এখানে ড্র্যাগ ও ড্রপ করুন</h3>
-            <p id="uploadSubtitle" class="text-[14px] text-[#505f76]">অথবা আপনার ডিভাইস থেকে ব্রাউজ করতে ক্লিক করুন</p>
-            <p class="text-[12px] font-semibold tracking-wider text-[#737686] mt-4 uppercase">JPG, PNG, WEBP, GIF, TIFF, BMP সাপোর্ট করে (সর্বোচ্চ 10MB)</p>
+            <h3 id="uploadTitle" class="text-[20px] font-bold text-[#171c1f] mb-2">Drag &amp; drop your image here</h3>
+            <p id="uploadSubtitle" class="text-[14px] text-[#505f76]">or click to browse from your device</p>
+            <p class="text-[12px] font-semibold tracking-wider text-[#737686] mt-4 uppercase">Supports JPG, PNG, WEBP, GIF, TIFF, BMP (Max 10MB)</p>
         </div>
 
         <div class="flex justify-center">
             <!-- Added min-w for the timer to fit properly without jumping -->
             <button id="analyzeBtn" aria-busy="false" class="bg-[#2563eb] text-white text-[16px] font-semibold py-3 px-8 rounded-lg shadow-sm hover:scale-105 hover:shadow-md transition-transform duration-200 flex items-center gap-2 min-w-[200px] justify-center">
                 <span id="btnIcon" class="material-symbols-outlined text-[20px]">analytics</span>
-                <span id="btnText">ইমেজ অ্যানালাইজ করুন</span>
+                <span id="btnText">Analyze Image</span>
             </button>
         </div>
 
         <!-- Output Panel -->
         <div class="bg-gray-50 rounded-xl p-6 border border-[#e4e9ed] mt-4">
-            <h4 class="text-[12px] font-semibold text-[#4d556b] mb-4 tracking-wider uppercase">সর্বশেষ অ্যানালাইসিস রেজাল্ট</h4>
+            <h4 class="text-[12px] font-semibold text-[#4d556b] mb-4 tracking-wider uppercase">Latest Analysis Results</h4>
             <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">ফাইলের নাম</span><span id="resFilename" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start truncate max-w-[130px]">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">রেজোলিউশন</span><span id="resResolution" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">ফাইলের আকার</span><span id="resSize" class="font-['JetBrains_Mono'] text-[13px] text-[#004ac6] font-bold bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">কোয়ালিটি ক্লাস</span><span id="resClassification" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start text-[#0053db]">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">ফরম্যাট</span><span id="resFormat" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">কালার স্পেস</span><span id="resMode" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">কালার ডেপথ</span><span id="resColorDepth" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">ট্রান্সপারেন্সি</span><span id="resAlpha" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">ওরিয়েন্টেশন</span><span id="resOrientation" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
-                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">অ্যাসপেক্ট রেশিও</span><span id="resAspectRatio" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Filename</span><span id="resFilename" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start truncate max-w-[130px]">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Resolution</span><span id="resResolution" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">File Size</span><span id="resSize" class="font-['JetBrains_Mono'] text-[13px] text-[#004ac6] font-bold bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Quality Class</span><span id="resClassification" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start text-[#0053db]">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Format</span><span id="resFormat" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Color Space</span><span id="resMode" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Color Depth</span><span id="resColorDepth" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Transparency</span><span id="resAlpha" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Orientation</span><span id="resOrientation" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
+                <div class="flex flex-col gap-1"><span class="text-[14px] text-[#505f76]">Aspect Ratio</span><span id="resAspectRatio" class="font-['JetBrains_Mono'] text-[13px] bg-white px-2 py-1 rounded border border-[#dfe3e7] inline-block self-start">-</span></div>
             </div>
 
             <!-- EXIF Section -->
             <div id="exifSection" class="hidden flex-col gap-2 mt-6 pt-4 border-t border-[#dfe3e7]">
-                <span class="text-[14px] text-[#505f76] font-semibold">EXIF ডেটা</span>
+                <span class="text-[14px] text-[#505f76] font-semibold">EXIF Data</span>
                 <div id="resExif" class="flex flex-col gap-1"></div>
             </div>
 
             <!-- Alt Text Section -->
             <div id="altSection" class="hidden flex-col gap-2 mt-6 pt-4 border-t border-[#dfe3e7]">
-                <span class="text-[14px] text-[#505f76] font-semibold">Alt টেক্সট</span>
+                <span class="text-[14px] text-[#505f76] font-semibold">Alt Text</span>
                 <button id="altBtn" type="button" class="self-start bg-white border border-[#c3c6d7] text-[#004ac6] text-[13px] font-semibold py-1.5 px-3 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
-                    <span class="material-symbols-outlined text-[16px]">description</span> Alt টেক্সট তৈরি করুন
+                    <span class="material-symbols-outlined text-[16px]">description</span> Generate Alt Text
                 </button>
                 <div id="altResult" class="hidden flex-col gap-2">
                     <p id="altText" class="text-[14px] text-[#171c1f] bg-white border border-[#e4e9ed] rounded-lg px-3 py-2"></p>
                     <button id="copyAltBtn" type="button" class="self-start bg-white border border-[#c3c6d7] text-[#004ac6] text-[13px] font-semibold py-1.5 px-3 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-[16px]">content_copy</span> কপি করুন
+                        <span class="material-symbols-outlined text-[16px]">content_copy</span> Copy
                     </button>
                 </div>
                 <span id="altError" class="hidden text-[13px] text-red-600"></span>
@@ -216,17 +216,17 @@
 
             <!-- Color Palette Section -->
             <div class="flex flex-col gap-2 mt-6 pt-4 border-t border-[#dfe3e7]">
-                <span class="text-[14px] text-[#505f76] font-semibold">ডমিন্যান্ট কালার (নাম ও হেক্স)</span>
-                <div id="resColors" class="flex flex-wrap gap-3"><span class="text-sm text-[#737686] italic">রঙ এক্সট্রাক্ট করার জন্য একটি ইমেজ আপলোড করুন...</span></div>
+                <span class="text-[14px] text-[#505f76] font-semibold">Dominant Colors (Name & Hex)</span>
+                <div id="resColors" class="flex flex-wrap gap-3"><span class="text-sm text-[#737686] italic">Upload an image to extract colors...</span></div>
                 <div id="paletteExport" class="hidden flex-wrap gap-2 mt-1">
                     <button id="copyCssBtn" type="button" class="bg-white border border-[#c3c6d7] text-[#004ac6] text-[13px] font-semibold py-1.5 px-3 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-[16px]">code</span> CSS কপি করুন
+                        <span class="material-symbols-outlined text-[16px]">code</span> Copy CSS
                     </button>
                     <button id="copyTailwindBtn" type="button" class="bg-white border border-[#c3c6d7] text-[#004ac6] text-[13px] font-semibold py-1.5 px-3 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-[16px]">data_object</span> Tailwind কপি করুন
+                        <span class="material-symbols-outlined text-[16px]">data_object</span> Copy Tailwind
                     </button>
                     <button id="downloadPaletteBtn" type="button" class="bg-white border border-[#c3c6d7] text-[#004ac6] text-[13px] font-semibold py-1.5 px-3 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-[16px]">image</span> PNG ডাউনলোড করুন
+                        <span class="material-symbols-outlined text-[16px]">image</span> Download PNG
                     </button>
                 </div>
             </div>
@@ -234,7 +234,7 @@
             <!-- Data Export Section -->
             <div class="mt-6 pt-4 border-t border-[#dfe3e7] flex justify-end hidden" id="exportSection">
                 <button id="exportDataBtn" class="bg-white border border-[#c3c6d7] text-[#004ac6] text-[14px] font-semibold py-2 px-4 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">download</span> ডেটা এক্সপোর্ট করুন (JSON)
+                    <span class="material-symbols-outlined text-[18px]">download</span> Export Data (JSON)
                 </button>
             </div>
         </div>
@@ -242,10 +242,10 @@
 </main>
 <footer class="bg-[#f0f4f8] w-full bottom-0 border-t border-[#c3c6d7] z-40 mt-10">
     <div class="flex flex-col md:flex-row justify-between items-center py-6 px-10 w-full max-w-[1280px] mx-auto">
-        <div class="text-[12px] font-semibold text-[#434655] mb-4 md:mb-0 uppercase tracking-wider">© 2026 VisionLangToolkit. সর্বস্বত্ব সংরক্ষিত।</div>
+        <div class="text-[12px] font-semibold text-[#434655] mb-4 md:mb-0 uppercase tracking-wider">© 2026 VisionLangToolkit. All rights reserved.</div>
         <nav class="flex gap-6">
-            <a class="text-[12px] font-semibold text-[#505f76] hover:text-[#004ac6] uppercase tracking-wider" href="#">প্রাইভেসি পলিসি</a>
-            <a class="text-[12px] font-semibold text-[#505f76] hover:text-[#004ac6] uppercase tracking-wider" href="#">শর্তাবলী</a>
+            <a class="text-[12px] font-semibold text-[#505f76] hover:text-[#004ac6] uppercase tracking-wider" href="#">Privacy Policy</a>
+            <a class="text-[12px] font-semibold text-[#505f76] hover:text-[#004ac6] uppercase tracking-wider" href="#">Terms of Service</a>
         </nav>
     </div>
 </footer>
@@ -254,35 +254,35 @@
 <div id="loginModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden border border-[#e4e9ed]">
         <div class="px-6 py-4 border-b border-[#e4e9ed] flex justify-between items-center bg-[#f6fafe]">
-            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">account_circle</span> লগ ইন প্রয়োজন</h2>
+            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">account_circle</span> Log In Required</h2>
             <button id="closeLogin" class="text-[#54647a] hover:text-red-500 transition-colors"><span class="material-symbols-outlined">close</span></button>
         </div>
         <div class="p-6 flex flex-col gap-4">
             <button id="githubLoginBtn" class="w-full flex items-center justify-center gap-3 bg-[#171c1f] text-white font-semibold py-2.5 rounded-lg hover:bg-black transition-colors">
-                <img src="https://www.svgrepo.com/show/512317/github-142.svg" alt="GitHub" class="w-5 h-5 invert"> GitHub দিয়ে চালিয়ে যান
+                <img src="https://www.svgrepo.com/show/512317/github-142.svg" alt="GitHub" class="w-5 h-5 invert"> Continue with GitHub
             </button>
             <div class="flex items-center gap-3 my-2">
                 <div class="h-px bg-[#e4e9ed] flex-grow"></div>
-                <span class="text-[12px] text-[#737686] font-semibold uppercase tracking-wider">অথবা ইমেইল</span>
+                <span class="text-[12px] text-[#737686] font-semibold uppercase tracking-wider">Or email</span>
                 <div class="h-px bg-[#e4e9ed] flex-grow"></div>
             </div>
             <div class="flex flex-col gap-4">
                 <div>
-                    <label for="authEmail" class="text-[13px] font-bold text-[#171c1f] block mb-1">ইমেইল অ্যাড্রেস</label>
+                    <label for="authEmail" class="text-[13px] font-bold text-[#171c1f] block mb-1">Email Address</label>
                     <input id="authEmail" type="email" placeholder="you@example.com" class="w-full px-3 py-2 border border-[#c3c6d7] rounded-lg text-[14px] focus:outline-none focus:border-[#004ac6] focus:ring-1 focus:ring-[#004ac6] bg-white" />
                 </div>
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label for="authPassword" class="text-[13px] font-bold text-[#171c1f]">পাসওয়ার্ড</label>
-                        <a href="#" id="forgotPasswordLink" class="text-[12px] text-[#004ac6] hover:underline">ভুলে গেছেন?</a>
+                        <label for="authPassword" class="text-[13px] font-bold text-[#171c1f]">Password</label>
+                        <a href="#" id="forgotPasswordLink" class="text-[12px] text-[#004ac6] hover:underline">Forgot?</a>
                     </div>
                     <input id="authPassword" type="password" placeholder="••••••••" class="w-full px-3 py-2 border border-[#c3c6d7] rounded-lg text-[14px] focus:outline-none focus:border-[#004ac6] focus:ring-1 focus:ring-[#004ac6] bg-white" />
                 </div>
             </div>
-            <button id="authSubmitBtn" class="w-full bg-[#004ac6] text-white font-semibold py-2.5 rounded-lg shadow-sm hover:bg-[#2563eb] transition-all mt-2">এক্সপোর্ট করতে সাইন ইন করুন</button>
+            <button id="authSubmitBtn" class="w-full bg-[#004ac6] text-white font-semibold py-2.5 rounded-lg shadow-sm hover:bg-[#2563eb] transition-all mt-2">Sign In to Export</button>
             <p class="text-center text-[13px] text-[#505f76] mt-2">
-                <span id="authHelperText">অ্যাকাউন্ট নেই?</span> 
-                <a href="#" id="toggleAuthModeBtn" class="text-[#004ac6] font-bold hover:underline">সাইন আপ করুন</a>
+                <span id="authHelperText">Don't have an account?</span> 
+                <a href="#" id="toggleAuthModeBtn" class="text-[#004ac6] font-bold hover:underline">Sign up</a>
             </p>
         </div>
     </div>
@@ -292,13 +292,13 @@
 <div id="historyModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl mx-4 overflow-hidden border border-[#e4e9ed] flex flex-col max-h-[80vh]">
         <div class="px-6 py-4 border-b border-[#e4e9ed] flex justify-between items-center bg-[#f6fafe]">
-            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">history</span> অ্যানালাইসিস হিস্ট্রি</h2>
+            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">history</span> Analysis History</h2>
             <button id="closeHistory" class="text-[#54647a] hover:text-red-500 transition-colors"><span class="material-symbols-outlined">close</span></button>
         </div>
         <div class="p-8 flex flex-col items-center justify-center min-h-[300px]">
             <span class="material-symbols-outlined text-[64px] text-[#c3c6d7] mb-4">hourglass_empty</span>
-            <h3 class="text-[18px] font-bold text-[#171c1f]">কোনো হিস্ট্রি পাওয়া যায়নি</h3>
-            <p class="text-[14px] text-[#505f76] mt-2 text-center max-w-sm">ডেটাবেস ইন্টিগ্রেশন শীঘ্রই আসছে!</p>
+            <h3 class="text-[18px] font-bold text-[#171c1f]">No History Found</h3>
+            <p class="text-[14px] text-[#505f76] mt-2 text-center max-w-sm">Database integration coming soon!</p>
         </div>
     </div>
 </div>
@@ -307,7 +307,7 @@
 <div id="apiDocsModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl mx-4 overflow-hidden border border-[#e4e9ed] flex flex-col max-h-[85vh]">
         <div class="px-6 py-4 border-b border-[#e4e9ed] flex justify-between items-center bg-[#f6fafe]">
-            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">api</span> API ডকুমেন্টেশন</h2>
+            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">api</span> API Documentation</h2>
             <button id="closeApiDocs" class="text-[#54647a] hover:text-red-500 transition-colors"><span class="material-symbols-outlined">close</span></button>
         </div>
         <div class="p-6 overflow-y-auto flex flex-col gap-6">
@@ -324,19 +324,19 @@
 <div id="settingsModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm transition-opacity">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden border border-[#e4e9ed]">
         <div class="px-6 py-4 border-b border-[#e4e9ed] flex justify-between items-center bg-[#f6fafe]">
-            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">settings</span> সেটিংস</h2>
+            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">settings</span> Settings</h2>
             <button id="closeSettings" class="text-[#54647a] hover:text-red-500 transition-colors"><span class="material-symbols-outlined">close</span></button>
         </div>
         <div class="p-6 flex flex-col gap-6">
             <div class="flex justify-between items-center">
-                <div><h4 class="text-[14px] font-bold text-[#171c1f]">চেহারা</h4></div>
+                <div><h4 class="text-[14px] font-bold text-[#171c1f]">Appearance</h4></div>
                 <button id="darkModeToggle" class="w-11 h-6 bg-[#eaeef2] rounded-full relative transition-colors duration-300 border border-[#c3c6d7]">
                     <div id="toggleCircle" class="w-4 h-4 bg-white rounded-full absolute left-1 top-[3px] shadow-sm transition-transform duration-300"></div>
                 </button>
             </div>
         </div>
         <div class="px-6 py-4 border-t border-[#e4e9ed] bg-gray-50 flex justify-end">
-            <button id="saveSettings" class="bg-[#004ac6] text-white px-5 py-2 rounded-lg text-[14px] font-semibold">পরিবর্তনগুলো সেভ করুন</button>
+            <button id="saveSettings" class="bg-[#004ac6] text-white px-5 py-2 rounded-lg text-[14px] font-semibold">Save Changes</button>
         </div>
     </div>
 </div>
@@ -345,15 +345,15 @@
 <div id="helpModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm transition-opacity">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden border border-[#e4e9ed]">
         <div class="px-6 py-4 border-b border-[#e4e9ed] flex justify-between items-center bg-[#f6fafe]">
-            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">help</span> ইউজার গাইড</h2>
+            <h2 class="text-lg font-bold text-[#004ac6] flex items-center gap-2"><span class="material-symbols-outlined">help</span> User Guide</h2>
             <button id="closeHelp" class="text-[#54647a] hover:text-red-500 transition-colors"><span class="material-symbols-outlined">close</span></button>
         </div>
         <div class="p-6 flex flex-col gap-5">
-            <div class="flex gap-4 items-start"><div class="w-8 h-8 rounded-full bg-[#dbe1ff] text-[#004ac6] flex items-center justify-center font-bold shrink-0">1</div><div><h4 class="text-[14px] font-bold text-[#171c1f]">ইমেজ আপলোড করুন</h4><p class="text-[13px] text-[#505f76] mt-1">ড্যাশবোর্ডে যেকোনো বৈধ ইমেজ ড্র্যাগ ও ড্রপ করুন।</p></div></div>
-            <div class="flex gap-4 items-start"><div class="w-8 h-8 rounded-full bg-[#dbe1ff] text-[#004ac6] flex items-center justify-center font-bold shrink-0">2</div><div><h4 class="text-[14px] font-bold text-[#171c1f]">ডেটা অ্যানালাইজ করুন</h4><p class="text-[13px] text-[#505f76] mt-1">বিস্তারিত প্রসেস করতে "অ্যানালাইজ ইমেজ" বাটনে ক্লিক করুন।</p></div></div>
+            <div class="flex gap-4 items-start"><div class="w-8 h-8 rounded-full bg-[#dbe1ff] text-[#004ac6] flex items-center justify-center font-bold shrink-0">1</div><div><h4 class="text-[14px] font-bold text-[#171c1f]">Upload Image</h4><p class="text-[13px] text-[#505f76] mt-1">Drag and drop any valid image onto the dashboard.</p></div></div>
+            <div class="flex gap-4 items-start"><div class="w-8 h-8 rounded-full bg-[#dbe1ff] text-[#004ac6] flex items-center justify-center font-bold shrink-0">2</div><div><h4 class="text-[14px] font-bold text-[#171c1f]">Analyze Data</h4><p class="text-[13px] text-[#505f76] mt-1">Click the "Analyze Image" button to process details.</p></div></div>
         </div>
         <div class="px-6 py-4 border-t border-[#e4e9ed] bg-gray-50 flex justify-center">
-            <button id="gotItHelp" class="bg-[#2563eb] text-white px-8 py-2 rounded-lg text-[14px] font-semibold">বুঝেছি!</button>
+            <button id="gotItHelp" class="bg-[#2563eb] text-white px-8 py-2 rounded-lg text-[14px] font-semibold">Got it!</button>
         </div>
     </div>
 																								   </div>
@@ -453,14 +453,14 @@
 
     // --- EXIF READOUT ---
     const EXIF_LABELS = {
-        camera: "ক্যামেরা",
-        lens: "লেন্স",
-        date_taken: "তারিখ ও সময়",
-        exposure: "এক্সপোজার",
-        aperture: "অ্যাপারচার",
+        camera: "Camera",
+        lens: "Lens",
+        date_taken: "Date & time",
+        exposure: "Exposure",
+        aperture: "Aperture",
         iso: "ISO",
-        focal_length: "ফোকাল লেংথ",
-        software: "সফটওয়্যার",
+        focal_length: "Focal length",
+        software: "Software",
         gps: "GPS"
     };
 
@@ -469,7 +469,7 @@
     function renderExif(exif) {
         const keys = EXIF_ORDER.filter((k) => k in exif).concat(Object.keys(exif).filter((k) => !EXIF_ORDER.includes(k)));
         if (!keys.length) {
-            resExif.innerHTML = '<span class="text-sm text-[#737686] italic">এই ইমেজে কোনো EXIF ডেটা নেই।</span>';
+            resExif.innerHTML = '<span class="text-sm text-[#737686] italic">No EXIF data in this image.</span>';
         } else {
             resExif.innerHTML = keys.map((k) => `
                 <div class="flex justify-between gap-3 bg-white px-3 py-1.5 rounded-lg border border-[#e4e9ed]">
@@ -483,12 +483,12 @@
 
     // --- ALT TEXT (open vision model on Hugging Face) ---
     altBtn.addEventListener('click', async () => {
-        if (!selectedFile) { alert("অনুগ্রহ করে প্রথমে একটি ইমেজ নির্বাচন করুন।"); return; }
+        if (!selectedFile) { alert("Please select an image first."); return; }
         altBtn.disabled = true;
         altError.classList.add('hidden');
         altResult.classList.add('hidden');
         const label = altBtn.innerHTML;
-        altBtn.textContent = "Alt টেক্সট তৈরি হচ্ছে...";
+        altBtn.textContent = "Generating alt text...";
         try {
             const formData = new FormData();
             formData.append("image", selectedFile);
@@ -499,11 +499,11 @@
                 altResult.classList.remove('hidden');
                 altResult.style.display = 'flex';
             } else {
-                altError.textContent = data.error || "Alt টেক্সট তৈরি করা যায়নি।";
+                altError.textContent = data.error || "Could not generate alt text.";
                 altError.classList.remove('hidden');
             }
         } catch (err) {
-            altError.textContent = "সার্ভার কানেকশন ব্যর্থ হয়েছে।";
+            altError.textContent = "Server connection failed.";
             altError.classList.remove('hidden');
         } finally {
             altBtn.disabled = false;
@@ -544,7 +544,7 @@
             ta.remove();
             if (!ok) { alert("Copy failed. Here is the text:\n\n" + text); return; }
         }
-        flashButton(btn, "কপি করা হয়েছে!");
+        flashButton(btn, "Copied!");
     }
 
     copyCssBtn.addEventListener('click', () => {
@@ -611,14 +611,14 @@
         
         if (isSignUpMode) {
             forgotPasswordLink.classList.add('hidden');
-            authSubmitBtn.textContent = "অ্যাকাউন্ট তৈরি করুন";
-            authHelperText.textContent = "আগে থেকেই অ্যাকাউন্ট আছে? ";
-            toggleAuthModeBtn.textContent = "লগ ইন করুন";
+            authSubmitBtn.textContent = "Create Account";
+            authHelperText.textContent = "Already have an account? ";
+            toggleAuthModeBtn.textContent = "Log in";
         } else {
             forgotPasswordLink.classList.remove('hidden');
-            authSubmitBtn.textContent = "এক্সপোর্ট করতে সাইন ইন করুন";
+            authSubmitBtn.textContent = "Sign In to Export";
             authHelperText.textContent = "Don't have an account? ";
-            toggleAuthModeBtn.textContent = "সাইন আপ করুন";
+            toggleAuthModeBtn.textContent = "Sign up";
         }
     });
 
@@ -627,7 +627,7 @@
         const password = document.getElementById('authPassword').value;
 
         if (!email || !password) {
-            alert("অনুগ্রহ করে ইমেইল এবং পাসওয়ার্ড উভয়ই লিখুন।");
+            alert("Please enter both email and password.");
             return;
         }
 
@@ -648,7 +648,7 @@
                 loginModal.classList.add('hidden'); 
             }
         } catch (error) {
-            alert("সার্ভার কানেকশন ব্যর্থ হয়েছে।");
+            alert("Server connection failed.");
         }
     });
 
@@ -669,12 +669,12 @@
       if (e.target.files && e.target.files[0]) {
         selectedFile = e.target.files[0];
         uploadTitle.textContent = selectedFile.name;
-        uploadSubtitle.textContent = "অ্যানালাইজ করার জন্য প্রস্তুত";
+        uploadSubtitle.textContent = "Ready to analyze";
       }
     });
   
     analyzeBtn.addEventListener('click', async () => {
-      if (!selectedFile) { alert("অনুগ্রহ করে প্রথমে একটি ইমেজ নির্বাচন করুন।"); return; }
+      if (!selectedFile) { alert("Please select an image first."); return; }
   
       analyzeBtn.disabled = true;
       analyzeBtn.setAttribute('aria-busy', 'true');
@@ -695,15 +695,15 @@
       
       // ✅ SMART TIMER LOGIC: Detects if Render is sleeping
       let elapsed = 0;
-      btnText.textContent = "অ্যানালাইজ করা হচ্ছে...";
+      btnText.textContent = "Analyzing...";
       const timerInterval = setInterval(() => {
           elapsed++;
           if (elapsed > 2) { 
               let remaining = 50 - elapsed;
               if (remaining > 0) {
-                  btnText.textContent = `সার্ভার চালু করা হচ্ছে... (~${remaining}s)`;
+                  btnText.textContent = `Waking up server... (~${remaining}s)`;
               } else {
-                  btnText.textContent = "প্রসেসিং চলছে... প্রায় শেষ!";
+                  btnText.textContent = "Processing... almost done!";
               }
           }
       }, 1000);
@@ -790,11 +790,11 @@
         altSection.classList.remove('hidden');
         altSection.style.display = 'flex';
 
-      } else { alert("সার্ভার এরর: " + (data.error || "অজানা এরর")); }
-    } catch (err) { alert("সার্ভার কানেকশন ব্যর্থ হয়েছে।");
+      } else { alert("Server Error: " + (data.error || "Unknown error")); }
+    } catch (err) { alert("Server connection failed.");
     } finally {
       clearInterval(timerInterval); // ✅ Stops the smart timer
-      btnText.textContent = "ইমেজ অ্যানালাইজ করুন";
+      btnText.textContent = "Analyze Image";
       analyzeBtn.disabled = false;
       analyzeBtn.setAttribute('aria-busy', 'false');
       analyzeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
